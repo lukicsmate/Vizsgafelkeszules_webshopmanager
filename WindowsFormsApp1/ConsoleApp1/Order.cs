@@ -9,11 +9,11 @@ namespace WindowsFormsApp1.webshop.DTO
     public class Order
     {
         public int id { get; set; }
-        public int number { get; set; }
+        public string number { get; set; }
         public DateTime date { get; set; }
         public customer Customer { get; set; }
         public string city { get; set; }
-        public Order(int id, int number, DateTime date, customer customer, string city)
+        public Order(int id, string number, DateTime date, customer customer, string city)
         {
             this.id = id;
             this.number = number;

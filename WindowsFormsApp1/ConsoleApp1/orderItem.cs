@@ -5,7 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using WindowsFormsApp1.webshop.DTO;
 
-namespace ConsoleApp1
+namespace WindowsFormsApp1.webshop.DTO
 {
     public class orderItem
     {
@@ -16,7 +16,7 @@ namespace ConsoleApp1
         public orderItem(Order order, products product, int Quantity, int Unit_Price)
         {
             this.Order = order;
-            this.Order = order;
+            this.Product = product;
             this.Quantity = Quantity;
             this.Unit_Price = Unit_Price;
         }

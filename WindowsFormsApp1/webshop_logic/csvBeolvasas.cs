@@ -17,6 +17,7 @@ namespace WindowsFormsApp1
         public static List<Order> orderListaa = new List<Order>();
         public static List<Category> categoriesListaa = new List<Category>();
         public static List<customer> customersListaa = new List<customer>();
+        public static List<orderItem> orderItemsListaa = new List<orderItem>();
         public static List<Category> CsvCategories()
         {
             using (StreamReader sr = new StreamReader("products.csv"))
@@ -79,6 +80,7 @@ namespace WindowsFormsApp1
                 }
 
             }
+            return customersListaa;
         }
         public static List<products> CsvProducts()
         {
@@ -120,7 +122,7 @@ namespace WindowsFormsApp1
                 {
                     var sor = sr.ReadLine();
                     var sorSplit = sor.Split(';');
-                    var order_number = int.Parse(sorSplit[0]);
+                    var order_number = sorSplit[0];
                     DateTime OutOrderDate = DateTime.Now;
                     try
                     {
@@ -155,6 +157,49 @@ namespace WindowsFormsApp1
                 }
             }
             return orderListaa;
+        }
+        public static List<orderItem> CsvOrderItems()
+        {
+            using (StreamReader sr = new StreamReader("orders.csv"))
+            {
+                sr.ReadLine();
+                int index = 0;
+                while (!sr.EndOfStream)
+                {
+                    var sor = sr.ReadLine();
+                    var sorSplit = sor.Split(';');
+                    var order_number = sorSplit[0];
+                    var product_code = sorSplit[5];
+                    var quantity = int.Parse(sorSplit[6]);
+                    var unit_price = int.Parse(sorSplit[7]);
+
+                    Order order = null;
+                    foreach (var item in orderListaa)
+                    {
+                        if (item.number == order_number)
+                        {
+                            order = item;
+
+                        }
+                    }
+                    products product = null;
+                    int indexP = 0;
+                    foreach (var item in productsListaa)
+                    {
+                        if (product_code == item.Code)
+                        {
+                            product = item;
+                        }
+                    }
+                    if (product != null && order != null)
+                    {
+                        orderItem orderItem = new orderItem(order, product, quantity,unit_price);
+                        orderItemsListaa.Add(orderItem);
+                        index++;
+                    }
+                }
+            }
+            return orderItemsListaa;
         }
     }
 }
