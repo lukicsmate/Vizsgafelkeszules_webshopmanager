@@ -3,7 +3,11 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.13.35913.81 d17.13
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WindowsFormsApp1", "WindowsFormsApp1\WindowsFormsApp1.csproj", "{6BF1D36F-3CA0-411F-A20B-1FFE841FD38D}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "webshop_winforms", "WindowsFormsApp1\webshop_winforms.csproj", "{6BF1D36F-3CA0-411F-A20B-1FFE841FD38D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "webshop.DTO", "ConsoleApp1\webshop.DTO.csproj", "{BCE98112-3929-4825-859E-E9667C7AEDD2}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "webshop_logic", "webshop_logic\webshop_logic.csproj", "{4E209918-57AE-438C-8B36-726E58B03BC8}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -15,6 +19,14 @@ Global
 		{6BF1D36F-3CA0-411F-A20B-1FFE841FD38D}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{6BF1D36F-3CA0-411F-A20B-1FFE841FD38D}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{6BF1D36F-3CA0-411F-A20B-1FFE841FD38D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BCE98112-3929-4825-859E-E9667C7AEDD2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BCE98112-3929-4825-859E-E9667C7AEDD2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BCE98112-3929-4825-859E-E9667C7AEDD2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BCE98112-3929-4825-859E-E9667C7AEDD2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4E209918-57AE-438C-8B36-726E58B03BC8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4E209918-57AE-438C-8B36-726E58B03BC8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4E209918-57AE-438C-8B36-726E58B03BC8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4E209918-57AE-438C-8B36-726E58B03BC8}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
