@@ -22,7 +22,7 @@ namespace WindowsFormsApp1
         {
             try
             {
-                using (StreamReader sr = new StreamReader("products.csv"))
+                using (StreamReader sr = new StreamReader("products.csv", Encoding.UTF8))
                 {
                     sr.ReadLine();
                     while (!sr.EndOfStream)
@@ -60,7 +60,7 @@ namespace WindowsFormsApp1
         {
             try
             {
-                using (StreamReader sr = new StreamReader("orders.csv"))
+                using (StreamReader sr = new StreamReader("orders.csv", Encoding.UTF8))
                 {
                     sr.ReadLine();
                     while (!sr.EndOfStream)
@@ -100,7 +100,7 @@ namespace WindowsFormsApp1
         {
             try
             {
-                using (StreamReader sr = new StreamReader("products.csv"))
+                using (StreamReader sr = new StreamReader("products.csv", Encoding.UTF8))
                 {
                     sr.ReadLine();
                     int index = 0;
@@ -138,7 +138,7 @@ namespace WindowsFormsApp1
         {
             try
             {
-                using (StreamReader sr = new StreamReader("orders.csv"))
+                using (StreamReader sr = new StreamReader("orders.csv", Encoding.UTF8))
                 {
                     sr.ReadLine();
                     int index = 0;
@@ -148,12 +148,14 @@ namespace WindowsFormsApp1
                         var sorSplit = sor.Split(';');
                         var order_number = sorSplit[0];
                         DateTime OutOrderDate = DateTime.Now;
-                        DateTime.TryParseExact(sorSplit[1], "yyyy-mm-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out OutOrderDate);
+                        DateTime.TryParseExact(sorSplit[1], "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out OutOrderDate);
                         int id = 0;
                         var customer_email = sorSplit[2];
                         var customer_name = sorSplit[3];
                         bool isCustomerFound = false;
+                        bool isOrderFound = false;
                         var city = sorSplit[4];
+                        var status = "New";
                         foreach (var item in customersListaa)
                         {
                             if (item.Email == customer_email && item.Name == customer_name)
@@ -162,10 +164,14 @@ namespace WindowsFormsApp1
                                 id = item.Id;
                             }
                         }
-                        if (isCustomerFound)
+                        foreach (var item in orderListaa)
+                        {
+                            if (item.number == order_number) isOrderFound = true;
+                        }
+                        if (isCustomerFound && !isOrderFound)
                         {
                             customer customer = new customer(id, customer_name, sorSplit[4], customer_email);
-                            Order order = new Order(index, order_number, OutOrderDate, customer, city);
+                            Order order = new Order(index, order_number, OutOrderDate, customer, city,status);
                             orderListaa.Add(order);
                             index++;
                         }
@@ -183,7 +189,7 @@ namespace WindowsFormsApp1
         {
             try
             {
-                using (StreamReader sr = new StreamReader("orders.csv"))
+                using (StreamReader sr = new StreamReader("orders.csv", Encoding.UTF8))
                 {
                     sr.ReadLine();
                     int index = 0;

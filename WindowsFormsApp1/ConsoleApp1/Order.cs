@@ -13,13 +13,15 @@ namespace WindowsFormsApp1.webshop.DTO
         public DateTime date { get; set; }
         public customer Customer { get; set; }
         public string city { get; set; }
-        public Order(int id, string number, DateTime date, customer customer, string city)
+        public string Status { get; set; }
+        public Order(int id, string number, DateTime date, customer customer, string city, string status)
         {
             this.id = id;
             this.number = number;
             this.date = date;
             this.Customer = customer;
             this.city = city;
+            this.Status = status;
         }
     }
 }
